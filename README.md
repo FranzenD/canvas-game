@@ -4,10 +4,12 @@ Guide the fish into bubbles to score points. Click or tap a destination, or hold
 
 ## Run locally
 
-Use Node.js 22 or newer.
+Use Node.js 20.19+ on the 20.x line, or Node.js 22.12 or newer.
 
 - `npm ci` installs the locked dependencies.
-- `npm run serve` opens the development server at http://localhost:3004.
+- `npm run dev` starts Vite's development server at http://localhost:5173.
 - `npm test` runs the game logic tests.
-- `npm run build:dev` creates a development build in `dist/`.
-- `npm run build:prod` creates the production build in `dist/`. Serve this directory to publish the game.
+- `npm run build` creates the production build in `dist/`.
+- `npm run preview` serves the production build locally at http://localhost:4173.
+
+To deploy to GitHub Pages, publish the contents of `dist/` to the Pages publishing branch. The build uses relative asset URLs so it works under `/canvas-game/`.
