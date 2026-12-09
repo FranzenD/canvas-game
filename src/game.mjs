@@ -6,6 +6,7 @@ export function createGame() {
    return {
       player: { x: WIDTH / 2, y: HEIGHT / 2, radius: 45, angle: 0, facingLeft: true },
       bubbles: [],
+      pops: [],
       score: 0,
       untilSpawn: 0,
    };
@@ -19,6 +20,7 @@ function createBubble() {
       y: HEIGHT + radius * 2,
       speed: (Math.random() * 5 + 1) * 60,
       sound: Math.random() < 0.5 ? 0 : 1,
+      sprite: Math.floor(Math.random() * 8),
    };
 }
 
@@ -44,6 +46,11 @@ export function updateGame(game, target, seconds) {
       game.untilSpawn += BUBBLE_INTERVAL;
    }
 
+   game.pops = (game.pops ?? []).filter(pop => {
+      pop.age += seconds;
+      return pop.age < 0.4;
+   });
+
    const sounds = [];
    game.bubbles = game.bubbles.filter(bubble => {
       bubble.y -= bubble.speed * seconds;
@@ -54,6 +61,7 @@ export function updateGame(game, target, seconds) {
       const reach = bubble.radius + player.radius;
       if (dx * dx + dy * dy >= reach * reach) return true;
 
+      game.pops.push({ x: bubble.x, y: bubble.y, radius: bubble.radius, age: 0 });
       game.score++;
       sounds.push(bubble.sound);
       return false;
