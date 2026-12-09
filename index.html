@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-   <meta charset="UTF-8">
-   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Fish game</title>
-   <link rel="stylesheet" href="style.css">
-</head>
-<body>
-   <canvas id="canvas1"></canvas>
-
-   <script src="script.js"></script>
-</body>
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>Fish game</title>
+   </head>
+   <body>
+      <h1>Fish game</h1>
+      <p>Score: <span id="score">0</span></p>
+      <canvas id="canvas1">Fish game requires canvas support.</canvas>
+      <button id="sound" type="button" aria-pressed="false">Sound</button>
+      <p id="sound-status" role="status"></p>
+      <script type="module" src="./src/index.js"></script>
+   </body>
 </html>
