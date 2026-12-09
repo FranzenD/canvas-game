@@ -1,9 +1,11 @@
 import fishLeft from './sprites/fish_red_swim_left.png';
 import fishRight from './sprites/fish_red_swim_right.png';
+import { createBubbleRenderer } from './bubble-renderer.js';
 import { WIDTH, HEIGHT } from './game.mjs';
 
 export function createRenderer(canvas) {
    const ctx = canvas.getContext('2d');
+   const bubbles = createBubbleRenderer(ctx);
    canvas.width = WIDTH;
    canvas.height = HEIGHT;
 
@@ -32,14 +34,8 @@ export function createRenderer(canvas) {
 
    return function render(game, target, isPointerActive) {
       ctx.clearRect(0, 0, WIDTH, HEIGHT);
-      ctx.fillStyle = 'blue';
-      for (const bubble of game.bubbles) {
-         ctx.lineWidth = 1;
-         ctx.beginPath();
-         ctx.arc(bubble.x, bubble.y, bubble.radius, 0, 2 * Math.PI);
-         ctx.fill();
-         ctx.stroke();
-      }
+      for (const bubble of game.bubbles) bubbles.draw(bubble);
+      for (const pop of game.pops ?? []) bubbles.drawPop(pop);
       drawPlayer(game.player, target, isPointerActive);
    };
 }
