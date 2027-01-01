@@ -1,6 +1,8 @@
 export const WIDTH = 800;
 export const HEIGHT = 500;
 export const BUBBLE_INTERVAL = 50 / 60;
+export const POP_DURATION = 0.4;
+export const BUBBLE_SPRITE_FRAMES = 8;
 
 export function createGame() {
    return {
@@ -20,7 +22,7 @@ function createBubble() {
       y: HEIGHT + radius * 2,
       speed: (Math.random() * 5 + 1) * 60,
       sound: Math.random() < 0.5 ? 0 : 1,
-      sprite: Math.floor(Math.random() * 8),
+      sprite: Math.floor(Math.random() * BUBBLE_SPRITE_FRAMES),
    };
 }
 
@@ -48,7 +50,7 @@ export function updateGame(game, target, seconds) {
 
    game.pops = (game.pops ?? []).filter(pop => {
       pop.age += seconds;
-      return pop.age < 0.4;
+      return pop.age < POP_DURATION;
    });
 
    const sounds = [];

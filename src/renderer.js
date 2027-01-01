@@ -1,11 +1,13 @@
 import fishLeft from './sprites/fish_red_swim_left.png';
 import fishRight from './sprites/fish_red_swim_right.png';
-import { createBubbleRenderer } from './bubble-renderer.js';
+import { createBubbleRenderer } from './bubble-renderer.mjs';
 import { WIDTH, HEIGHT } from './game.mjs';
 
 export function createRenderer(canvas) {
    const ctx = canvas.getContext('2d');
-   const bubbles = createBubbleRenderer(ctx);
+   const bubbleAtlas = new Image();
+   bubbleAtlas.src = import.meta.env.BASE_URL + 'sprites/bubbles.png';
+   const bubbles = createBubbleRenderer(ctx, bubbleAtlas);
    canvas.width = WIDTH;
    canvas.height = HEIGHT;
 
