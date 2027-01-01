@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { BUBBLE_INTERVAL, createGame, updateGame } from '../src/game.mjs';
+import { BUBBLE_INTERVAL, BUBBLE_SPRITE_FRAMES, POP_DURATION, createGame, updateGame } from '../src/game.mjs';
 import { pointerPosition } from '../src/pointer.mjs';
 
 test('the fish starts at the center', () => {
@@ -53,4 +53,36 @@ test('movement and spawning match at 60 and 120 updates per second', () => {
    assert.ok(Math.abs(game60.player.x - game120.player.x) < 1e-9);
    assert.ok(Math.abs(game60.bubbles[0].y - game120.bubbles[0].y) < 1e-9);
    assert.ok(Math.abs(game60.untilSpawn - game120.untilSpawn) < 1e-9);
+});
+
+test('pops are created only for collisions and expire at the animation duration', () => {
+   const game = createGame();
+   game.untilSpawn = 10;
+   game.bubbles.push(
+      { x: 400, y: 250, radius: 30, speed: 0, sound: 0 },
+      { x: 400, y: 250, radius: 40, speed: 0, sound: 1 },
+      { x: 10, y: -70, radius: 30, speed: 0, sound: 0 },
+   );
+   assert.deepEqual(updateGame(game, game.player, 0), [0, 1]);
+   assert.deepEqual(game.pops, [
+      { x: 400, y: 250, radius: 30, age: 0 },
+      { x: 400, y: 250, radius: 40, age: 0 },
+   ]);
+   assert.deepEqual(updateGame(game, game.player, POP_DURATION / 2), []);
+   assert.equal(game.pops.length, 2);
+   assert.equal(game.pops[0].age, POP_DURATION / 2);
+   updateGame(game, game.player, POP_DURATION / 2);
+   assert.equal(game.pops.length, 0);
+   assert.equal(game.score, 2);
+});
+
+test('spawned bubble sprite indices fit the sprite atlas', () => {
+   const game = createGame();
+   for (let i = 0; i < 32; i++) {
+      game.untilSpawn = 0;
+      updateGame(game, game.player, 0);
+      assert.ok(Number.isInteger(game.bubbles.at(-1).sprite));
+      assert.ok(game.bubbles.at(-1).sprite >= 0);
+      assert.ok(game.bubbles.at(-1).sprite < BUBBLE_SPRITE_FRAMES);
+   }
 });
